@@ -248,6 +248,7 @@
     }
   });
 
+
   window.gfGetCachedPlans = () => cachedPlans;
   window.gfReloadPlans = async (container, selectable, all = false) => {
     await loadPlans(all);
