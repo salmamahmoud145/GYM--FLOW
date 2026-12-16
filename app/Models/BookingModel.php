@@ -97,8 +97,10 @@ final class BookingModel extends Model
     }
 
     
-     @return array{refunded:int} 
-    public function cancel(int $memberId, int $bookingId): array
+   /**
+ * @return array{refunded:int}
+ */
+public function cancel(int $memberId, int $bookingId): array
     {
         $sessionId = (int) $this->value('SELECT session_id FROM bookings WHERE id = ? AND member_id = ?', [$bookingId, $memberId]);
         if ($sessionId === 0) {
